@@ -21,9 +21,12 @@ Now you're all set, and you can start editing content!
 
 ## Local Development
 
-Clone this repository, and run `yarn` or `npm install` from the new folder to install all required dependencies.
+Use Node.js 24 and run `npm ci`. The install step downloads Hugo through hugo-bin.
+Run `npm start` for local development or `npm run preview` to include future posts and drafts.
 
-Then start the development server with `yarn start` or `npm start`.
+Run `npm run lint`, `npm run build` and then `npm test` to check the generated site in `dist/`.
+The build bundles the Decap CMS editor (formerly Netlify CMS) and custom previews with esbuild.
+The editor uses the existing Netlify Identity and Git Gateway configuration.
 
 ## Layouts
 
@@ -33,7 +36,7 @@ Use Hugo’s `dict` functionality to feed content into partials and avoid repeat
 
 ## CSS
 
-The template uses a custom fork of Tachyons and PostCSS with cssnext and cssnano. To customize the template for your brand, refer to `src/css/imports/_variables.css` where most of the important global variables like colors and spacing are stored.
+The template uses a custom fork of Tachyons and PostCSS with postcss-preset-env. To customize the template for your brand, refer to `src/css/imports/_variables.css` where most of the important global variables like colors and spacing are stored.
 
 ## SVG
 

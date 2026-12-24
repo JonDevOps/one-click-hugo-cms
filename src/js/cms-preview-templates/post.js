@@ -1,5 +1,12 @@
 import React from "react";
-import format from "date-fns/format";
+
+function formatDate(value) {
+  const date = new Date(value);
+  if (!value || Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-US", {
+    weekday: "short", month: "short", day: "numeric", year: "numeric"
+  });
+}
 
 export default class PostPreview extends React.Component {
   render() {
@@ -9,7 +16,7 @@ export default class PostPreview extends React.Component {
     return <div className="mw6 center ph3 pv4">
       <h1 className="f2 lh-title b mb3">{ entry.getIn(["data", "title"])}</h1>
       <div className="flex justify-between grey-3">
-        <p>{ format(entry.getIn(["data", "date"]), "ddd, MMM D, YYYY") }</p>
+        <p>{ formatDate(entry.getIn(["data", "date"])) }</p>
         <p>Read in x minutes</p>
       </div>
       <div className="cms mw6">
