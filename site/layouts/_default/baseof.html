@@ -9,9 +9,7 @@
 
     {{ block "footer" . }}{{ partial "footer" . }}{{end}}
 
-    {{ $script := .Site.Data.webpack.main }}
-    {{ with $script.js }}
-      <script src="{{ relURL . }}"></script>
-    {{ end }}
+    {{ $script := resources.Get "generated/main.js" | fingerprint }}
+    <script src="{{ $script.RelPermalink }}"></script>
   </body>
 </html>

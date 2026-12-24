@@ -1,5 +1,12 @@
 node_modules/
 dist/
-site/data/webpack.json
+site/.hugo_build.lock
+site/resources/
+site/public/
+site/assets/generated/
+site/static/admin/index.html
+site/static/admin/preview.css
+site/static/admin/cms.js*
+site/static/fonts/
 /npm-debug.log
 yarn-error.log
